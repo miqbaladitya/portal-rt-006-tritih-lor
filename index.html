@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Warga RT. 006 RW. 001 Tritih Lor</title>
+    <meta
+      name="description"
+      content="Website informasi resmi warga RT. 006 RW. 001, Kel. Tritih Lor, Kec. Jeruklegi, Kab. Cilacap. Pengumuman, jadwal kegiatan dan ronda, serta layanan surat pengantar dan laporan warga."
+    />
+    <meta name="theme-color" content="#047857" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"]
+            },
+            colors: {
+              brand: {
+                50: "#ecfdf5",
+                100: "#d1fae5",
+                200: "#a7f3d0",
+                500: "#10b981",
+                600: "#059669",
+                700: "#047857",
+                800: "#065f46",
+                900: "#064e3b"
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe-nav {
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem);
+      }
+      .bottom-nav-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .skeleton {
+        background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.4s ease-in-out infinite;
+      }
+      /* Hide scrollbar on filter pill strip while keeping touch scroll */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+        <a
+          href="#beranda"
+          data-nav-link="beranda"
+          class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-lg"
+        >
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white shadow-sm"
+            aria-hidden="true"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+              <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6" />
+            </svg>
+          </div>
+          <div class="leading-tight min-w-0">
+            <div class="truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
+              RT. 006 / RW. 001
+            </div>
+            <div class="truncate text-[11px] font-medium text-slate-500 sm:text-xs">
+              Tritih Lor · Jeruklegi · Cilacap
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+          <a
+            href="#beranda"
+            data-nav-link="beranda"
+            class="nav-desktop-link rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
+          >
+            Beranda
+          </a>
+          <a
+            href="#jadwal"
+            data-nav-link="jadwal"
+            class="nav-desktop-link rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
+          >
+            Jadwal &amp; Ronda
+          </a>
+          <a
+            href="#layanan"
+            data-nav-link="layanan"
+            class="nav-desktop-link rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
+          >
+            Layanan Warga
+          </a>
+        </nav>
+
+        <!-- Compact Refresh Button -->
+        <button
+          id="btn-refresh-global"
+          type="button"
+          title="Muat ulang data dari Google Sheets"
+          aria-label="Muat ulang data"
+          class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 active:scale-95 disabled:opacity-50"
+        >
+          <svg id="icon-refresh-global" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span class="hidden sm:inline">Muat Ulang</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto max-w-5xl px-4 pt-5 pb-safe-nav sm:px-6 md:pb-14">
+      <!-- ==================== VIEW 1: BERANDA ==================== -->
+      <section id="view-beranda" data-view="beranda" class="space-y-6">
+        <!-- Hero Identitas RT -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 via-brand-700 to-teal-700 p-5 text-white shadow-md sm:p-8">
+          <div class="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-teal-300/15" aria-hidden="true"></div>
+
+          <div class="relative z-10 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-emerald-50 ring-1 ring-inset ring-white/25 sm:text-xs">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden="true"></span>
+              Portal Informasi Resmi Warga
+            </span>
+
+            <h1 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+              RT. 006 RW. 001
+            </h1>
+            <p class="mt-1 text-sm font-medium text-emerald-100 sm:text-base">
+              Kel. Tritih Lor, Kec. Jeruklegi, Kab. Cilacap
+            </p>
+            <p id="profil-singkat-text" class="mt-3 text-sm leading-relaxed text-emerald-50/95 sm:text-[15px]">
+              Pusat informasi resmi warga RT. 006 RW. 001 untuk pengumuman terbaru, jadwal kegiatan dan ronda malam, serta pengajuan surat pengantar dan laporan lingkungan.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <a
+                href="#jadwal"
+                data-nav-link="jadwal"
+                class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-800 shadow-sm transition hover:bg-emerald-50 active:scale-[0.98]"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                Cek Jadwal &amp; Ronda
+              </a>
+              <a
+                href="#layanan"
+                data-nav-link="layanan"
+                class="inline-flex items-center gap-2 rounded-xl bg-brand-900/50 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-inset ring-white/30 transition hover:bg-brand-900/70 active:scale-[0.98]"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+                Ajukan Surat / Laporan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats / Update Strip -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="rounded-xl border border-slate-200/80 bg-white p-3 text-center shadow-sm sm:p-4 sm:text-left">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Pengumuman</div>
+            <div id="stat-pengumuman" class="mt-1 text-xl font-extrabold text-brand-700 sm:text-2xl">-</div>
+          </div>
+          <div class="rounded-xl border border-slate-200/80 bg-white p-3 text-center shadow-sm sm:p-4 sm:text-left">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Agenda</div>
+            <div id="stat-kegiatan" class="mt-1 text-xl font-extrabold text-brand-700 sm:text-2xl">-</div>
+          </div>
+          <div class="rounded-xl border border-slate-200/80 bg-white p-3 text-center shadow-sm sm:p-4 sm:text-left">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Jadwal Ronda</div>
+            <div id="stat-ronda" class="mt-1 text-xl font-extrabold text-brand-700 sm:text-2xl">-</div>
+          </div>
+        </div>
+
+        <!-- Pengumuman Terbaru -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+                Pengumuman Terbaru
+              </h2>
+              <p id="pengumuman-meta" class="text-xs text-slate-500">
+                Memuat pembaruan dari pengurus RT...
+              </p>
+            </div>
+            <button
+              type="button"
+              data-action="reload-data"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+              Muat Ulang
+            </button>
+          </div>
+
+          <div id="pengumuman-container" class="space-y-3" aria-live="polite"></div>
+        </div>
+
+        <!-- Kontak Pengurus RT -->
+        <div class="space-y-3 pt-2">
+          <div>
+            <h2 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+              Kontak Pengurus RT
+            </h2>
+            <p class="text-xs text-slate-500 sm:text-sm">
+              Ketuk tombol WhatsApp untuk menghubungi pengurus RT. 006 RW. 001 secara langsung.
+            </p>
+          </div>
+          <div id="pengurus-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: JADWAL & RONDA ==================== -->
+      <section id="view-jadwal" data-view="jadwal" class="hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              Jadwal Kegiatan &amp; Ronda
+            </h1>
+            <p class="mt-0.5 text-sm text-slate-500">
+              Agenda kerja bakti, rapat warga, dan giliran ronda malam RT. 006 RW. 001.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-action="reload-data"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+            Muat Ulang
+          </button>
+        </div>
+
+        <!-- Sub-Tab Switch -->
+        <div role="tablist" aria-label="Kategori jadwal" class="grid grid-cols-2 gap-1 rounded-xl bg-slate-200/70 p-1">
+          <button
+            id="tab-kegiatan"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-jadwal-tab="kegiatan"
+            class="jadwal-tab-btn rounded-lg px-3 py-2.5 text-sm font-bold transition"
+          >
+            Agenda Kegiatan
+          </button>
+          <button
+            id="tab-ronda"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-jadwal-tab="ronda"
+            class="jadwal-tab-btn rounded-lg px-3 py-2.5 text-sm font-bold transition"
+          >
+            Jadwal Ronda
+          </button>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm space-y-3">
+          <div class="flex flex-col gap-2.5 sm:flex-row">
+            <div class="relative flex-1">
+              <label for="jadwal-search" class="sr-only">Cari jadwal, blok, atau nama petugas</label>
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                id="jadwal-search"
+                type="search"
+                placeholder="Cari agenda, blok/gang, atau lokasi..."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+              />
+            </div>
+
+            <div id="ronda-blok-wrap" class="hidden sm:w-48">
+              <label for="ronda-blok-select" class="sr-only">Filter blok atau pos</label>
+              <select
+                id="ronda-blok-select"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700 focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+              >
+                <option value="all">Semua Blok / Pos</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Day Pills (visible on Ronda tab) -->
+          <div id="ronda-hari-pills" class="hidden no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="Filter hari ronda"></div>
+        </div>
+
+        <!-- List Container -->
+        <div id="jadwal-container" class="space-y-3" aria-live="polite"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: LAYANAN WARGA ==================== -->
+      <section id="view-layanan" data-view="layanan" class="hidden space-y-5">
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+            Layanan Warga
+          </h1>
+          <p class="mt-0.5 text-sm text-slate-500">
+            Ajukan surat pengantar RT atau sampaikan laporan/pengaduan lingkungan. Data masuk secara privat ke pengurus.
+          </p>
+        </div>
+
+        <!-- Success Card (ditampilkan setelah submit berhasil, hanya menampilkan ref_id milik sendiri) -->
+        <div
+          id="layanan-success"
+          class="hidden rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-6"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="flex items-start gap-3.5">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="text-lg font-extrabold text-slate-900">Pengajuan Berhasil Diterima</h2>
+              <p id="success-message" class="mt-1 text-sm text-slate-600"></p>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/70 p-4 text-center">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+              Nomor Referensi Anda
+            </div>
+            <div id="success-ref-id" class="mt-1 select-all font-mono text-xl font-extrabold tracking-wide text-emerald-900 sm:text-2xl">
+              -
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-emerald-800/80">
+              <span id="success-jenis-badge" class="rounded-full bg-white px-2.5 py-0.5 font-semibold text-emerald-800 ring-1 ring-emerald-200"></span>
+              <span id="success-keperluan-badge" class="rounded-full bg-white px-2.5 py-0.5 font-semibold text-slate-700 ring-1 ring-slate-200"></span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
+            <button
+              id="btn-copy-ref"
+              type="button"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 active:scale-[0.98]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="btn-copy-ref-label">Salin Kode Referensi</span>
+            </button>
+            <a
+              id="btn-wa-confirm"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.98]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span id="btn-wa-confirm-label">Konfirmasi via WhatsApp</span>
+            </a>
+          </div>
+
+          <button
+            id="btn-new-submission"
+            type="button"
+            class="mt-3 w-full rounded-xl px-4 py-2 text-xs font-semibold text-slate-500 underline-offset-2 transition hover:text-slate-800 hover:underline"
+          >
+            Buat pengajuan atau laporan baru
+          </button>
+        </div>
+
+        <!-- Form Card -->
+        <form
+          id="layanan-form"
+          novalidate
+          class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6 space-y-5"
+        >
+          <!-- Jenis Layanan Toggle -->
+          <fieldset class="space-y-2">
+            <legend class="text-sm font-bold text-slate-900">Pilih Jenis Layanan</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="jenis_layanan"
+                  value="surat_pengantar"
+                  class="peer sr-only"
+                  checked
+                />
+                <div class="flex flex-col items-center justify-center rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 text-center transition peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-800 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">
+                  <svg class="h-5 w-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                  <span class="text-xs font-bold sm:text-sm">Surat Pengantar</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="jenis_layanan"
+                  value="laporan"
+                  class="peer sr-only"
+                />
+                <div class="flex flex-col items-center justify-center rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 text-center transition peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-800 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">
+                  <svg class="h-5 w-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  <span class="text-xs font-bold sm:text-sm">Laporan / Aduan</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Alert Error Global Form -->
+          <div
+            id="form-error-banner"
+            class="hidden rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-800"
+            role="alert"
+          ></div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <!-- Nama Lengkap -->
+            <div>
+              <label for="input-nama" class="block text-xs font-bold text-slate-700 sm:text-sm">
+                Nama Lengkap <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="input-nama"
+                name="nama_lengkap"
+                type="text"
+                maxlength="100"
+                required
+                autocomplete="name"
+                placeholder="Contoh: Siti Rahmawati"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+              />
+              <p id="err-nama" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+
+            <!-- Nomor WhatsApp -->
+            <div>
+              <label for="input-wa" class="block text-xs font-bold text-slate-700 sm:text-sm">
+                Nomor WhatsApp Aktif <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="input-wa"
+                name="no_wa"
+                type="tel"
+                inputmode="numeric"
+                maxlength="18"
+                required
+                autocomplete="tel"
+                placeholder="Contoh: 081234567890"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+              />
+              <p id="err-wa" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <!-- Alamat / Blok -->
+            <div>
+              <label for="input-alamat" class="block text-xs font-bold text-slate-700 sm:text-sm">
+                Alamat / Blok / No. Rumah <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="input-alamat"
+                name="alamat_blok"
+                type="text"
+                maxlength="100"
+                required
+                placeholder="Contoh: Blok B No. 12"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+              />
+              <p id="err-alamat" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+
+            <!-- Keperluan / Kategori -->
+            <div>
+              <label id="label-keperluan" for="input-keperluan" class="block text-xs font-bold text-slate-700 sm:text-sm">
+                Jenis Surat Pengantar <span class="text-red-600">*</span>
+              </label>
+              <select
+                id="input-keperluan"
+                name="keperluan_atau_kategori"
+                required
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+              ></select>
+              <p id="err-keperluan" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+          </div>
+
+          <!-- Keterangan -->
+          <div>
+            <div class="flex items-baseline justify-between gap-2">
+              <label id="label-keterangan" for="input-keterangan" class="block text-xs font-bold text-slate-700 sm:text-sm">
+                Keperluan / Keterangan Singkat <span class="text-red-600">*</span>
+              </label>
+              <span id="keterangan-count" class="text-[11px] font-medium text-slate-400">0/1000</span>
+            </div>
+            <textarea
+              id="input-keterangan"
+              name="keterangan"
+              rows="4"
+              maxlength="1000"
+              required
+              placeholder="Tuliskan detail kebutuhan surat atau keterangan singkat."
+              class="mt-1.5 w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+            ></textarea>
+            <p id="err-keterangan" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+          </div>
+
+          <!-- Honeypot Anti-Spam (Wajib disembunyikan dan kosong) -->
+          <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="website_hp">Jangan diisi</label>
+            <input
+              id="website_hp"
+              name="website_hp"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              value=""
+            />
+          </div>
+
+          <!-- Info Pengambilan Surat (dinamis sesuai mode) -->
+          <div id="layanan-hint" class="rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 ring-1 ring-inset ring-slate-200">
+            Demi keamanan privasi, formulir ini <strong>tidak meminta NIK/No. KK</strong>. Harap siapkan KTP/KK asli atau fotokopi saat pengambilan surat di pengurus RT.
+          </div>
+
+          <!-- Submit Button -->
+          <div class="space-y-2.5 pt-1">
+            <button
+              id="btn-submit-layanan"
+              type="submit"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-400"
+            >
+              <svg id="submit-spinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span id="submit-label">Kirim Pengajuan</span>
+            </button>
+
+            <p class="flex items-start justify-center gap-1.5 text-center text-[11px] leading-relaxed text-slate-500">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Data Anda hanya dapat dilihat oleh pengurus RT. 006 RW. 001 untuk keperluan layanan warga dan tidak ditampilkan ke publik.</span>
+            </p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer (Desktop & Mobile end of page) -->
+    <footer class="hidden border-t border-slate-200/80 bg-white md:block">
+      <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-6 py-5 text-xs text-slate-500 sm:flex-row">
+        <div class="font-semibold text-slate-700">
+          Portal Warga RT. 006 RW. 001 · Kel. Tritih Lor, Kec. Jeruklegi, Kab. Cilacap
+        </div>
+        <div>Dikelola bersama oleh Pengurus RT. 006 RW. 001</div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav
+      aria-label="Navigasi bawah"
+      class="bottom-nav-safe fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden"
+    >
+      <div class="mx-auto grid max-w-lg grid-cols-3">
+        <a
+          href="#beranda"
+          data-nav-link="beranda"
+          class="nav-mobile-link flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-bold transition-colors"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span>Beranda</span>
+        </a>
+
+        <a
+          href="#jadwal"
+          data-nav-link="jadwal"
+          class="nav-mobile-link flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-bold transition-colors"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Jadwal</span>
+        </a>
+
+        <a
+          href="#layanan"
+          data-nav-link="layanan"
+          class="nav-mobile-link flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-bold transition-colors"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Layanan</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Announcement Detail Modal -->
+    <div
+      id="pengumuman-modal"
+      class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 p-0 backdrop-blur-[1px] sm:items-center sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div
+        class="relative flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
+      >
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+          <div class="min-w-0 flex-1 space-y-1.5">
+            <div id="modal-badges" class="flex flex-wrap items-center gap-1.5"></div>
+            <h3 id="modal-title" class="text-base font-extrabold leading-snug text-slate-900 sm:text-lg"></h3>
+            <p id="modal-meta" class="text-xs text-slate-500"></p>
+          </div>
+          <button
+            id="modal-close-btn"
+            type="button"
+            aria-label="Tutup pengumuman"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-5 py-4">
+          <p id="modal-body" class="whitespace-pre-line text-sm leading-relaxed text-slate-700"></p>
+        </div>
+
+        <div class="border-t border-slate-100 bg-slate-50 px-5 py-3 text-right">
+          <button
+            id="modal-ok-btn"
+            type="button"
+            class="rounded-xl bg-brand-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-800"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
